@@ -2,6 +2,9 @@
 
 プロシージャル生成された街並みの中を、キャラクターを操作して自由に歩き回れる三人称視点のデモ。設計は [docs/](docs/00-overview.md) を参照。
 
+<img width="1419" height="655" alt="" src="https://github.com/user-attachments/assets/762afdfa-b57f-4da5-bb91-d120a429ac2b" />
+
+
 ## 起動
 
 ```bash
