@@ -51,6 +51,39 @@ export const CONFIG = {
   fogNear: 150,
   fogFar: 450,
 
+  // --- ゲーム（パズーキャッチ） ---
+  game: {
+    duration: 60,          // 制限時間 [s]
+    spawnDelayFirst: 2.0,  // GO から初回出現まで [s]
+    spawnDelayNext: 1.2,   // キャッチから次の出現まで [s]
+    spawnDistMin: 25,      // 出現距離の下限 [m]
+    spawnDistMax: 55,      // 出現距離の上限（初期値）[m]
+    spawnDistGrow: 8,      // キャッチごとの上限の伸び [m]
+    spawnDistCap: 80,      // 上限の頭打ち [m]
+    spawnEdgeMargin: 5,    // ワールド端からの余白 [m]
+    spawnClearRadius: 1.0, // 着地点に必要な空き半径 [m]
+    spawnMaxAttempts: 100, // 棄却サンプリング上限（超過時は道路上へフォールバック）
+    fallHeight: 80,        // 出現高度 [m]（最高層 60m より上）
+    fallReaction: 3.0,     // 猶予の固定加算 [s]（出現の認知 + カメラ確認）
+    fallDetour: 2.6,       // 距離→所要時間係数（マンハッタン迂回 √2 に大きく余裕を上乗せ）
+    fallDurMin: 12,        // 落下時間の下限 [s]
+    fallDurMax: 35,        // 落下時間の上限 [s]（終盤の難易度上昇はこのクランプで生まれる）
+    catchRadius: 3.0,      // キャッチ判定の水平半径 [m]
+    catchHeight: 3.5,      // この高さ以下で判定開始 [m]
+    minSpawnLead: 6,       // 残り時間がこれ未満なら新規出現なし [s]
+    girlHeight: 1.5,       // 少女の身長 [m]
+    girlTint: 0xffa8c8,    // 識別用ティント
+    girlSpin: 0.4,         // 落下中の回転 [rad/s]
+  },
+
+  // --- エリアマップ ---
+  minimap: {
+    size: 180,             // 表示サイズ [px]
+    range: 120,            // 表示半径 [m]（spawnDistCap より広め）
+    texScale: 2,           // 事前描画解像度 [px/m]
+    margin: 16,            // 画面右下からの余白 [px]
+  },
+
   // --- ループ ---
   maxDt: 1 / 30,          // dt クランプ（タブ復帰ワープ防止）
 } as const;

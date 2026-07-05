@@ -33,8 +33,8 @@ export class Hud {
     this.help = document.createElement('div');
     this.help.id = 'hud-help';
     this.help.innerHTML = [
-      '<div><b>移動</b> W A S D / 矢印キー</div>',
-      '<div><b>走る</b> Shift を押しながら移動</div>',
+      '<div><b>移動</b> W A S D / 矢印キー（走り）</div>',
+      '<div><b>歩く</b> Shift を押しながら移動</div>',
       '<div><b>カメラ</b> 左ドラッグで回転 / ホイールでズーム</div>',
     ].join('');
     document.body.appendChild(this.help);

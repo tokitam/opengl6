@@ -54,3 +54,14 @@ three.js（WebGL）を用いて、プロシージャル生成された街並み�
 | [05-collision.md](05-collision.md) | 衝突判定の方式 |
 | [06-rendering.md](06-rendering.md) | ライティング・シャドウ・最適化 |
 | [07-milestones.md](07-milestones.md) | 実装マイルストーンと検証項目 |
+
+### ゲーム編（パズーキャッチ拡張）
+
+| ファイル | 内容 |
+|---|---|
+| [10-game-overview.md](10-game-overview.md) | ゲーム「パズーキャッチ」の概要・ルール・スコープ |
+| [11-game-state.md](11-game-state.md) | 状態機械・リトライ・走りデフォルト化・update 順序 |
+| [12-falling-girl.md](12-falling-girl.md) | 少女の出現地点・落下式・キャッチ判定・描画 |
+| [13-minimap.md](13-minimap.md) | 右下エリアマップ（回転式ミニマップ） |
+| [14-game-hud.md](14-game-hud.md) | ゲーム HUD（タイマー・バナー） |
+| [15-game-milestones.md](15-game-milestones.md) | ゲーム実装マイルストーン G1–G6 |

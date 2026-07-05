@@ -29,6 +29,16 @@ export class CharacterController {
     return this.root.position;
   }
 
+  // リトライ時の初期位置復帰。街は再生成しないので位置と速度だけ戻す。
+  reset(spawn: Spawn): void {
+    this.root.position.set(spawn.x, 0, spawn.z);
+    this.yaw = spawn.heading;
+    this.root.rotation.y = this.yaw;
+    this.velX = 0;
+    this.velZ = 0;
+    this.speed = 0;
+  }
+
   update(dt: number, input: InputState, cameraYaw: number): void {
     // カメラの水平前方（カメラは pivot + (sin yaw, cos yaw) * dist に位置する）
     const fx = -Math.sin(cameraYaw);
@@ -42,7 +52,7 @@ export class CharacterController {
     let targetVX = 0;
     let targetVZ = 0;
     if (len > 1e-4) {
-      const speed = (input.run ? CONFIG.runSpeed : CONFIG.walkSpeed) * Math.min(len, 1);
+      const speed = (input.slow ? CONFIG.walkSpeed : CONFIG.runSpeed) * Math.min(len, 1);
       targetVX = (dirX / len) * speed;
       targetVZ = (dirZ / len) * speed;
     }
